@@ -26,22 +26,20 @@
     .ad-slot {
       width: 100%;
       max-width: 560px;
-      min-height: 60px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
+      min-height: 55px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #64748b;
-      font-size: 12px;
       margin: 8px 0;
       overflow: hidden;
     }
 
     .ad-slot-large {
-      min-height: 220px;
-      margin: 18px 0;
+      min-height: 255px;
+      margin: 18px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .app {
@@ -217,7 +215,7 @@
       border-color: rgba(0, 243, 255, 0.5);
     }
 
-    /* شاشة التحليل (فرصة إعلانية ذهبية) */
+    /* شاشة التحليل */
     .loader {
       width: 48px;
       height: 48px;
@@ -286,10 +284,18 @@
 </head>
 <body>
 
-  <!-- 1. مساحة إعلان علوية (Google AdSense / Adsterra / Monetag) -->
+  <!-- 1. الإعلان العلوي (320x50) -->
   <div class="ad-slot" id="ad-top">
-    <!-- الصق كود الإعلان العلوي هنا -->
-    مساحة إعلانية (Banner 320x50 أو 728x90)
+    <script>
+      atOptions = {
+        'key' : '9677df164364337bff3f5b9154951bfb',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/9677df164364337bff3f5b9154951bfb"></script>
   </div>
 
   <div class="app">
@@ -323,16 +329,23 @@
       <div class="options" id="optionsContainer"></div>
     </div>
 
-    <!-- شاشة التحليل (أعلى مكان مربح للإعلانات) -->
+    <!-- شاشة التحليل (الإعلان المربع 300x250) -->
     <div id="loadingScreen" class="hidden">
       <div class="badge">جاري معالجة الإجابات...</div>
       <div class="loader"></div>
       <p class="subtitle" id="loadingText">نحسب الآن دقتك وسرعة بديهتك مقارنة بمتوسط البشر...</p>
 
-      <!-- 2. مساحة إعلان مربعة كبيرة في شاشة الانتظار -->
       <div class="ad-slot ad-slot-large" id="ad-interstitial">
-        <!-- الصق كود الإعلان المربع (300x250) هنا -->
-        مساحة إعلانية عالية العائد (300x250)
+        <script>
+          atOptions = {
+            'key' : '6dcf12b5cf241d6cdb1d80109085a515',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/6dcf12b5cf241d6cdb1d80109085a515"></script>
       </div>
     </div>
 
@@ -358,14 +371,7 @@
     </div>
   </div>
 
-  <!-- 3. مساحة إعلان سفلية -->
-  <div class="ad-slot" id="ad-bottom">
-    <!-- الصق كود الإعلان السفلي هنا -->
-    مساحة إعلانية سفلية (Native / Banner)
-  </div>
-
   <script>
-    // أسئلة تجمع بين الأشكال البصرية SVG والمنطق والأرقام
     const questions = [
       {
         type: "نمط بصري (SVG)",
@@ -566,8 +572,8 @@
       quizScreen.classList.add('hidden');
       loadingScreen.classList.remove('hidden');
 
-      // انتظار 3.2 ثانية لإظهار إعلان شاشة التحليل
-      setTimeout(showResults, 3200);
+      // انتظار 3.5 ثانية لإظهار إعلان شاشة التحليل
+      setTimeout(showResults, 3500);
     }
 
     function showResults() {
